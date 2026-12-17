@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PKN Kelas IX SMP/MTs - Hario Soedirman</title>
+    <style>
+        :root {
+            --primary: #1e5f74; /* Warna biru tua seperti referensi */
+            --secondary: #2c3e50;
+            --accent: #e67e22;
+            --light: #f8f9fa;
+            --text: #333;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: var(--light); color: var(--text); line-height: 1.6; }
+
+        /* Header & Hero Section */
+        header { background: white; padding: 1rem 5%; box-shadow: 0 2px 10px rgba(0,0,0,0.1); position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; }
+        .logo { font-weight: bold; font-size: 1.2rem; color: var(--primary); }
+        
+        .hero { display: flex; flex-wrap: wrap; padding: 4rem 5%; gap: 3rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+        .hero-text { flex: 1; min-width: 300px; }
+        .hero-text h1 { font-size: 2.5rem; color: var(--secondary); margin-bottom: 1rem; line-height: 1.2; }
+        .hero-text .subtitle { font-size: 1.2rem; color: var(--primary); margin-bottom: 1.5rem; font-weight: 600; }
+        .hero-text p { margin-bottom: 2rem; color: #555; }
+        
+        .hero-image { flex: 1; min-width: 300px; text-align: center; }
+        .book-cover { 
+            width: 100%; 
+            max-width: 350px; 
+            height: auto; 
+            border-radius: 10px; 
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2); 
+            transition: transform 0.3s ease;
+            /* Placeholder styling jika gambar belum ada */
+            background-color: #ddd;
+            min-height: 450px;
+            object-fit: cover;
+        }
+        .book-cover:hover { transform: translateY(-10px); }
+
+        /* Buttons */
+        .btn { display: inline-block; padding: 12px 30px; border-radius: 50px; text-decoration: none; font-weight: bold; transition: all 0.3s; cursor: pointer; border: none; }
+        .btn-primary { background: var(--primary); color: white; }
+        .btn-primary:hover { background: #164a5b; }
+        .btn-outline { border: 2px solid var(--primary); color: var(--primary); background: transparent; margin-left: 10px; }
+        .btn-outline:hover { background: var(--primary); color: white; }
+
+        /* Author Section */
+        .author-section { background: white; padding: 4rem 5%; text-align: center; }
+        .author-container { max-width: 800px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 2rem; }
+        .author-photo { 
+            width: 150px; height: 150px; 
+            border-radius: 50%; 
+            object-fit: cover; 
+            border: 4px solid var(--primary);
+            /* Placeholder styling */
+            background-color: #eee;
+        }
+        .author-info h3 { color: var(--secondary); margin-bottom: 0.5rem; }
+        .author-info .homebase { color: var(--primary); font-weight: 600; margin-bottom: 1rem; }
+
+        /* Table Section */
+        .syllabus-section { padding: 4rem 5%; max-width: 1200px; margin: 0 auto; }
+        .section-title { text-align: center; margin-bottom: 3rem; color: var(--secondary); }
+        .table-wrapper { overflow-x: auto; background: white; border-radius: 10px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        table { width: 100%; border-collapse: collapse; min-width: 600px; }
+        th { background: var(--primary); color: white; padding: 1.2rem 1rem; text-align: left; }
+        td { padding: 1rem; border-bottom: 1px solid #eee; vertical-align: top; }
+        tr:last-child td { border-bottom: none; }
+        tr:hover { background-color: #f1f8fc; }
+        
+        .link-pertemuan { 
+            color: var(--primary); 
+            text-decoration: none; 
+            font-weight: 600; 
+            display: inline-flex; 
+            align-items: center; 
+            gap: 5px;
+        }
+        .link-pertemuan:hover { text-decoration: underline; }
+        .badge-uts { background: var(--accent); color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-left: 8px; }
+        .badge-uas { background: #c0392b; color: white; padding: 2px 8px; border-radius: 4px; font-size: 0.8rem; margin-left: 8px; }
+
+        /* Response Form Section */
+        .response-section { background: var(--secondary); color: white; padding: 4rem 5%; text-align: center; }
+        .form-container { max-width: 600px; margin: 2rem auto 0; text-align: left; }
+        .form-group { margin-bottom: 1.5rem; }
+        .form-group label { display: block; margin-bottom: 0.5rem; font-size: 0.9rem; opacity: 0.9; }
+        .form-control { 
+            width: 100%; padding: 12px; border-radius: 6px; border: none; 
+            font-size: 1rem; background: rgba(255,255,255,0.1); color: white; 
+        }
+        .form-control::placeholder { color: rgba(255,255,255,0.5); }
+        .form-control:focus { outline: 2px solid var(--accent); background: rgba(255,255,255,0.2); }
+        textarea.form-control { min-height: 120px; resize: vertical; }
+
+        /* Footer */
+        footer { background: #1a252f; color: #aaa; text-align: center; padding: 2rem; font-size: 0.9rem; }
+        footer a { color: var(--accent); text-decoration: none; }
+
+        @media (max-width: 768px) {
+            .hero-text h1 { font-size: 2rem; }
+            .hero { flex-direction: column-reverse; text-align: center; }
+            .btn-outline { margin-left: 0; margin-top: 10px; display: block; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="logo">PKN KELAS IX</div>
+        <nav>
+            <a href="#syllabus" class="btn btn-primary" style="padding: 8px 20px; font-size: 0.9rem;">Daftar Pertemuan</a>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-text">
+            <h1>MATERI POKOK PKN<br>KELAS IX SMP/MTs</h1>
+            <div class="subtitle">BAB 1: PANCASILA SEBAGAI DASAR NEGARA DAN PANDANGAN HIDUP</div>
+            <p>Buku komprehensif berbasis Kurikulum Merdeka Fase D. Dirancang untuk 16 pertemuan dengan pendekatan nilai dasar, instrumental, dan praksis Pancasila dalam kehidupan berbangsa.</p>
+            
+            <div style="margin-bottom: 1.5rem;">
+                <strong>Penulis:</strong> Hario Soedirman, S.H.<br>
+                <strong>Homebase:</strong> Hario FC
+            </div>
+
+            <a href="#response" class="btn btn-primary">Pesan Buku / Respon</a>
+            <a href="#syllabus" class="btn btn-outline">Lihat Silabus</a>
+        </div>
+        <div class="hero-image">
+            <!-- GANTI FILE INI DENGAN 'cover-buku.png' -->
+            <img src="cover-buku.png" alt="Cover Buku PKN Kelas IX" class="book-cover" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex'">
+            <div style="display:none; width:100%; max-width:350px; height:450px; background:#ddd; border-radius:10px; align-items:center; justify-content:center; margin:0 auto; color:#777;">
+                [Tempatkan file cover-buku.png di folder yang sama]
+            </div>
+        </div>
+    </section>
+
+    <!-- Author Section -->
+    <section class="author-section">
+        <div class="author-container">
+            <!-- GANTI FILE INI DENGAN 'photo-penulis.jpg' -->
+            <img src="photo-penulis.jpg" alt="Hario Soedirman, S.H." class="author-photo" onerror="this.style.background='#ccc'; this.alt='[Photo Penulis]'">
+            <div class="author-info">
+                <h3>Hario Soedirman, S.H.</h3>
+                <div class="homebase">Hario FC</div>
+                <p>Pendidik dan praktisi Pendidikan Kewarganegaraan yang berdedikasi mencetak generasi muda berkarakter Pancasila. Mengintegrasikan nilai-nilai kebangsaan dengan tantangan era digital.</p>
+                <p style="margin-top: 1rem; font-size: 0.9rem; color: #666;">📧 hariosoedirman77@gmail.com</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Syllabus / Daftar Pertemuan -->
+    <section id="syllabus" class="syllabus-section">
+        <h2 class="section-title">Rencana Pembelajaran 16 Pertemuan</h2>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 80px;">Pertemuan</th>
+                        <th>Materi Pokok</th>
+                        <th>Submateri / Cakupan</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <!-- Bab 1: Pancasila -->
+                    <tr>
+                        <td><a href="1.html" target="_blank" class="link-pertemuan">1 ↗</a></td>
+                        <td>Kedudukan dan Fungsi Pancasila</td>
+                        <td>Pancasila sebagai dasar negara, ideologi negara, dan pandangan hidup bangsa.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="2.html" target="_blank" class="link-pertemuan">2 ↗</a></td>
+                        <td>Nilai-nilai dalam Pancasila</td>
+                        <td>Nilai dasar, instrumental, dan praksis; makna sila-sila Pancasila.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="3.html" target="_blank" class="link-pertemuan">3 ↗</a></td>
+                        <td>Penerapan Nilai Pancasila</td>
+                        <td>Contoh perilaku sesuai Pancasila di rumah, sekolah, masyarakat, dan ruang digital.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="4.html" target="_blank" class="link-pertemuan">4 ↗</a></td>
+                        <td>Dinamika Pelaksanaan Pancasila</td>
+                        <td>Sejarah penerapan Pancasila dari masa kemerdekaan hingga reformasi; tantangan aktual.</td>
+                    </tr>
+
+                    <!-- Bab 2: Kedaulatan -->
+                    <tr>
+                        <td><a href="5.html" target="_blank" class="link-pertemuan">5 ↗</a></td>
+                        <td>Konsep Kedaulatan Negara</td>
+                        <td>Pengertian kedaulatan, teori-teori kedaulatan, dan sifat-sifat kedaulatan NKRI.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="6.html" target="_blank" class="link-pertemuan">6 ↗</a></td>
+                        <td>Sistem Pemerintahan Indonesia</td>
+                        <td>Perkembangan sistem pemerintahan Indonesia; peran lembaga negara berdasarkan UUD 1945.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="7.html" target="_blank" class="link-pertemuan">7 ↗</a></td>
+                        <td>Partisipasi dalam Pemilu</td>
+                        <td>Mekanisme pemilihan umum; pentingnya partisipasi aktif warga negara dalam demokrasi.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="8.html" target="_blank" class="link-pertemuan">8 <span class="badge-uts">UTS</span></a></td>
+                        <td colspan="2" style="text-align: center; font-weight: bold; color: var(--accent);">UJIAN TENGAH SEMESTER (Materi Pertemuan 1-7)</td>
+                    </tr>
+
+                    <!-- Bab 3: Keberagaman -->
+                    <tr>
+                        <td><a href="9.html" target="_blank" class="link-pertemuan">9 ↗</a></td>
+                        <td>Keberagaman Masyarakat Indonesia</td>
+                        <td>Faktor penyebab keberagaman (suku, agama, ras, antargolongan); manfaat dan tantangan.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="10.html" target="_blank" class="link-pertemuan">10 ↗</a></td>
+                        <td>Harmoni dalam Keberagaman</td>
+                        <td>Strategi menjaga persatuan; toleransi dan empati dalam kehidupan bermasyarakat.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="11.html" target="_blank" class="link-pertemuan">11 ↗</a></td>
+                        <td>Integrasi Nasional</td>
+                        <td>Syarat terciptanya integrasi nasional; faktor pendorong dan penghambat; ancaman disintegrasi.</td>
+                    </tr>
+
+                    <!-- Bab 4: Bela Negara -->
+                    <tr>
+                        <td><a href="12.html" target="_blank" class="link-pertemuan">12 ↗</a></td>
+                        <td>Konsep Bela Negara</td>
+                        <td>Pengertian bela negara; landasan hukum; unsur-unsur dasar bela negara.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="13.html" target="_blank" class="link-pertemuan">13 ↗</a></td>
+                        <td>Peran Serta dalam Bela Negara</td>
+                        <td>Bentuk partisipasi warga negara di lingkungan keluarga, sekolah, dan masyarakat.</td>
+                    </tr>
+
+                    <!-- Bab 5: Prestasi Diri -->
+                    <tr>
+                        <td><a href="14.html" target="_blank" class="link-pertemuan">14 ↗</a></td>
+                        <td>Pentingnya Prestasi Diri</td>
+                        <td>Hubungan prestasi diri dengan keutuhan NKRI; cara mengembangkan potensi diri.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="15.html" target="_blank" class="link-pertemuan">15 ↗</a></td>
+                        <td>Perilaku Prestatif</td>
+                        <td>Ciri-ciri perilaku prestatif; studi tokoh-tokoh inspiratif bangsa.</td>
+                    </tr>
+                    <tr>
+                        <td><a href="16.html" target="_blank" class="link-pertemuan">16 <span class="badge-uas">UAS</span></a></td>
+                        <td colspan="2" style="text-align: center; font-weight: bold; color: #c0392b;">UJIAN AKHIR SEMESTER (Materi Komprehensif Semester Ganjil)</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <p style="text-align: center; margin-top: 1.5rem; font-size: 0.9rem; color: #777;">
+            Catatan: Sesuaikan materi dengan buku ajar dan kalender pendidikan sekolah.
+        </p>
+    </section>
+
+    <!-- Response Section -->
+    <section id="response" class="response-section">
+        <h2>Berikan Respon & Pesan Buku</h2>
+        <p>Punya pertanyaan, saran, atau ingin memesan buku? Kirimkan pesan Anda langsung kepada penulis.</p>
+        
+        <div class="form-container">
+            <!-- FormSubmit.co Configuration -->
+            <form action="https://formsubmit.co/hariosoedirman77@gmail.com" method="POST">
+                <!-- Konfigurasi Email -->
+                <input type="hidden" name="_subject" value="Respon Baru: Buku PKN Kelas IX">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://yourdomain.com/terima-kasih.html"> <!-- Opsional: Halaman Thank You -->
+
+                <div class="form-group">
+                    <label for="nama">Nama Lengkap</label>
+                    <input type="text" id="nama" name="Nama" class="form-control" placeholder="Masukkan nama Anda" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="Email" class="form-control" placeholder="email@contoh.com" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="instansi">Asal Instansi / Sekolah</label>
+                    <input type="text" id="instansi" name="Instansi" class="form-control" placeholder="SMP Negeri ...">
+                </div>
+
+                <div class="form-group">
+                    <label for="pesan">Pesan / Respon</label>
+                    <textarea id="pesan" name="Pesan" class="form-control" placeholder="Tulis pesan, pertanyaan, atau detail pemesanan buku di sini..." required></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; background: var(--accent); border: none;">Kirim Pesan</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>&copy; 2026 Hario Soedirman, S.H. — Hario FC</p>
+        <p>📧 <a href="mailto:hariosoedirman77@gmail.com">hariosoedirman77@gmail.com</a></p>
+    </footer>
+
+</body>
+</html>

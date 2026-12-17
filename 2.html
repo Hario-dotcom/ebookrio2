@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pertemuan 2: Konstitusi & UUD 1945 - PKN Kelas IX</title>
+    <style>
+        :root {
+            --primary: #1e5f74;
+            --secondary: #2c3e50;
+            --accent: #e67e22;
+            --light: #f8f9fa;
+            --text: #333;
+            --border: #dee2e6;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        
+        body { background-color: var(--light); color: var(--text); line-height: 1.8; font-size: 16px; }
+
+        /* Navigation Bar */
+        .nav-bar { 
+            background: white; padding: 1rem 5%; box-shadow: 0 2px 10px rgba(0,0,0,0.05); 
+            position: sticky; top: 0; z-index: 100; display: flex; justify-content: space-between; align-items: center; 
+        }
+        .nav-brand { font-weight: bold; color: var(--primary); text-decoration: none; font-size: 1.1rem; }
+        .nav-links a { margin-left: 1.5rem; text-decoration: none; color: var(--secondary); font-weight: 500; font-size: 0.9rem; transition: color 0.3s; }
+        .nav-links a:hover { color: var(--primary); }
+        .btn-nav { background: var(--primary); color: white !important; padding: 8px 20px; border-radius: 50px; }
+
+        /* Main Content Container */
+        .container { max-width: 900px; margin: 0 auto; padding: 3rem 5%; background: white; min-height: 100vh; box-shadow: 0 0 20px rgba(0,0,0,0.02); }
+
+        /* Typography & Elements */
+        h1 { font-size: 2.2rem; color: var(--secondary); margin-bottom: 0.5rem; line-height: 1.3; }
+        h2 { font-size: 1.6rem; color: var(--primary); margin-top: 3rem; margin-bottom: 1rem; border-bottom: 2px solid var(--light); padding-bottom: 0.5rem; }
+        h3 { font-size: 1.3rem; color: var(--secondary); margin-top: 2rem; margin-bottom: 0.8rem; }
+        p { margin-bottom: 1.2rem; text-align: justify; }
+        
+        .chapter-badge { display: inline-block; background: var(--primary); color: white; padding: 4px 12px; border-radius: 4px; font-size: 0.8rem; font-weight: bold; margin-bottom: 1rem; letter-spacing: 1px; }
+        
+        /* Tables */
+        .content-table { width: 100%; border-collapse: collapse; margin: 2rem 0; font-size: 0.95rem; }
+        .content-table th { background: var(--secondary); color: white; padding: 12px; text-align: left; }
+        .content-table td { padding: 12px; border: 1px solid var(--border); vertical-align: top; }
+        .content-table tr:nth-child(even) { background-color: #f8f9fa; }
+
+        /* Callout Boxes */
+        .callout { padding: 1.5rem; border-radius: 8px; margin: 2rem 0; border-left: 5px solid; }
+        .callout-uu { background: #fff3cd; border-color: #ffc107; }
+        .callout-case { background: #d1ecf1; border-color: #17a2b8; }
+        .callout-reflection { background: #e2e3e5; border-color: #6c757d; }
+        .callout h4 { margin-bottom: 0.5rem; font-size: 1.1rem; }
+
+        /* Lists */
+        ul, ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+        li { margin-bottom: 0.5rem; }
+
+        /* Exam Section Styles */
+        .exam-section { 
+            background: #fdfdfd; border: 2px solid var(--primary); border-radius: 12px; 
+            padding: 2.5rem; margin-top: 4rem; 
+        }
+        .exam-header { text-align: center; margin-bottom: 2rem; }
+        .exam-header h2 { border: none; margin-top: 0; }
+        
+        .form-group { margin-bottom: 1.5rem; }
+        .form-label { display: block; font-weight: 600; margin-bottom: 0.5rem; color: var(--secondary); }
+        .form-control { 
+            width: 100%; padding: 12px; border: 1px solid var(--border); border-radius: 6px; 
+            font-size: 1rem; transition: border 0.3s; 
+        }
+        .form-control:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(30,95,116,0.1); }
+        select.form-control { appearance: none; background: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23333' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6 9 12 15 18 9'%3e%3c/polyline%3e%3c/svg%3e") no-repeat right 1rem center/1em; }
+
+        .question-block { margin-bottom: 2rem; padding-bottom: 1.5rem; border-bottom: 1px dashed var(--border); }
+        .question-text { font-weight: 600; margin-bottom: 1rem; color: var(--secondary); }
+        .option-label { display: flex; align-items: center; padding: 10px; border: 1px solid var(--border); border-radius: 6px; margin-bottom: 0.5rem; cursor: pointer; transition: all 0.2s; }
+        .option-label:hover { background: #f0f7fa; border-color: var(--primary); }
+        .option-label input { margin-right: 12px; accent-color: var(--primary); transform: scale(1.2); }
+        
+        textarea.form-control { min-height: 120px; resize: vertical; }
+
+        .btn-submit { 
+            width: 100%; padding: 16px; background: var(--primary); color: white; 
+            border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; 
+            cursor: pointer; transition: background 0.3s; margin-top: 1rem;
+        }
+        .btn-submit:hover { background: #164a5b; }
+
+        .footer-nav { margin-top: 4rem; padding-top: 2rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; }
+        .footer-nav a { text-decoration: none; color: var(--primary); font-weight: 600; display: flex; align-items: center; gap: 8px; }
+        .footer-nav a:hover { text-decoration: underline; }
+
+        @media (max-width: 768px) {
+            .container { padding: 2rem 5%; }
+            h1 { font-size: 1.8rem; }
+            .nav-links { display: none; }
+            .exam-section { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="nav-bar">
+        <a href="index.html" class="nav-brand">📚 PKN KELAS IX</a>
+        <div class="nav-links">
+            <a href="index.html">Beranda</a>
+            <a href="index.html#syllabus">Daftar Bab</a>
+            <a href="3.html" class="btn-nav">Bab Selanjutnya →</a>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container">
+        <span class="chapter-badge">BAB 2 • PERTEMUAN 4-6</span>
+        <h1>Konstitusi dan UUD Negara Republik Indonesia Tahun 1945</h1>
+        <p style="color: #666; font-style: italic; margin-bottom: 2rem;">
+            Memahami makna konstitusi, kedudukan UUD 1945 sebagai hukum dasar tertulis, serta dinamika perubahan (amandemen) dalam ketatanegaraan Indonesia.
+        </p>
+
+        <!-- Pendahuluan -->
+        <h2>2.1 Pendahuluan: Mengapa Negara Butuh Konstitusi?</h2>
+        <p>
+            Bayangkan sebuah permainan sepak bola tanpa wasit dan tanpa aturan baku. Pemain akan saling dorong, gawang bisa dipindah-pindah, dan tidak ada kepastian siapa yang menang. Demikian pula sebuah negara. Tanpa aturan main yang jelas dan mengikat, kekuasaan bisa disalahgunakan dan hak warga negara terabaikan. Aturan main tertinggi inilah yang disebut <strong>Konstitusi</strong>.
+        </p>
+        <p>
+            Di Indonesia, konstitusi kita adalah <strong>UUD NRI Tahun 1945</strong>. Ia bukan sekadar dokumen sejarah, melainkan "nyawa" bagi berjalannya sistem pemerintahan kita. Pada bab ini, kita akan membedah mengapa konstitusi itu sakral, bagaimana kedudukannya di atas segala peraturan lain, dan mengapa ia pernah diubah sebanyak empat kali pasca-Reformasi.
+        </p>
+
+        <!-- Materi Inti -->
+        <h2>2.2 Makna dan Fungsi Konstitusi</h2>
+        <p>Secara etimologi, konstitusi berasal dari bahasa Latin <em>"constituere"</em> yang berarti membentuk atau mendirikan. Dalam konteks kenegaraan, konstitusi memiliki makna dan fungsi vital:</p>
+
+        <table class="content-table">
+            <thead>
+                <tr>
+                    <th style="width: 30%;">Fungsi Konstitusi</th>
+                    <th>Penjelasan & Implikasi</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>1. Membatasi Kekuasaan</strong></td>
+                    <td>Mencegah terjadinya kesewenang-wenangan penguasa (absolutisme). Kekuasaan presiden, DPR, dan lembaga lain dibatasi oleh pasal-pasal konstitusi.</td>
+                </tr>
+                <tr>
+                    <td><strong>2. Melindungi HAM</strong></td>
+                    <td>Menjamin hak asasi manusia seperti hak berpendapat, beragama, dan mendapat pendidikan agar tidak dilanggar oleh negara maupun sesama warga.</td>
+                </tr>
+                <tr>
+                    <td><strong>3. Pedoman Penyelenggaraan Negara</strong></td>
+                    <td>Menjadi rujukan utama dalam pembentukan undang-undang, kebijakan pemerintah, dan putusan pengadilan.</td>
+                </tr>
+                <tr>
+                    <td><strong>4. Simbol Legitimasi</strong></td>
+                    <td>Memberikan legalitas bahwa pemerintah yang berkuasa adalah sah karena dibentuk berdasarkan aturan konstitusi.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>2.3 Kedudukan UUD 1945: Hukum Dasar Tertulis</h2>
+        <p>
+            UUD 1945 berkedudukan sebagai <strong>Hukum Dasar Tertulis</strong> (Written Constitution). Artinya, ia adalah norma hukum tertinggi dalam hierarki peraturan perundang-undangan di Indonesia. Tidak ada satu pun peraturan (UU, PP, Perda) yang boleh bertentangan dengannya.
+        </p>
+        <p>
+            Selain hukum dasar tertulis, Indonesia juga mengenal <strong>Hukum Dasar Tidak Tertulis</strong> (Conventional), yaitu kebiasaan-kebiasaan ketatanegaraan yang tumbuh dan dihormati sama tingginya dengan UUD, meskipun tidak tertulis. Contohnya: Pidato Kenegaraan Presiden setiap tanggal 16 Agustus, atau pemilihan Ketua MPR/DPR melalui musyawarah mufakat.
+        </p>
+
+        <div class="callout callout-uu">
+            <h4>⚖️ Landasan Yuridis Hierarki Hukum</h4>
+            <p><strong>UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan:</strong><br>
+            Pasal 7 ayat (1) menegaskan urutan hierarki hukum di Indonesia:<br>
+            1. UUD NRI Tahun 1945<br>
+            2. Ketetapan MPR<br>
+            3. Undang-Undang / PERPU<br>
+            4. Peraturan Pemerintah<br>
+            5. Peraturan Presiden<br>
+            6. Peraturan Daerah Provinsi<br>
+            7. Peraturan Daerah Kabupaten/Kota</p>
+            <hr style="border: 0; border-top: 1px solid #d4ac0d; margin: 1rem 0;">
+            <p><strong>Penjelasan:</strong> Posisi UUD 1945 berada di puncak piramida. Jika ada UU yang bertentangan dengan UUD 1945, maka UU tersebut dapat dibatalkan oleh Mahkamah Konstitusi (MK).</p>
+        </div>
+
+        <h2>2.4 Sejarah Perubahan (Amandemen) UUD 1945</h2>
+        <p>
+            UUD 1945 bukanlah dokumen yang statis. Sejak era Reformasi (1999-2002), UUD 1945 telah mengalami <strong>4 kali amandemen</strong>. Tujuannya adalah menyempurnakan aturan dasar agar lebih demokratis, membatasi kekuasaan eksekutif, dan memperkuat perlindungan HAM.
+        </p>
+
+        <table class="content-table">
+            <thead>
+                <tr>
+                    <th>Amandemen Ke-</th>
+                    <th>Tahun</th>
+                    <th>Fokus Perubahan Utama</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>I</td>
+                    <td>1999</td>
+                    <td>Membatasi masa jabatan Presiden (maksimal 2 periode), memperkuat peran DPR.</td>
+                </tr>
+                <tr>
+                    <td>II</td>
+                    <td>2000</td>
+                    <td>Otonomi Daerah, pengakuan HAM secara rinci, wilayah negara.</td>
+                </tr>
+                <tr>
+                    <td>III</td>
+                    <td>2001</td>
+                    <td>Pemilihan Presiden langsung, pembentukan MK dan KY, mekanisme impeachment.</td>
+                </tr>
+                <tr>
+                    <td>IV</td>
+                    <td>2002</td>
+                    <td>Pendidikan & Kebudayaan, perekonomian, sosial, aturan peralihan, penambahan DPD.</td>
+                </tr>
+            </tbody>
+        </table>
+
+        <h2>2.5 Studi Kasus & Refleksi Kontekstual</h2>
+        
+        <div class="callout callout-case">
+            <h4>🔍 Studi Kasus: Judicial Review UU Cipta Kerja</h4>
+            <p>Pasca disahkannya UU Cipta Kerja, sejumlah elemen masyarakat mengajukan uji materi (judicial review) ke Mahkamah Konstitusi karena dianggap bertentangan dengan beberapa pasal UUD 1945 terkait hak pekerja dan lingkungan hidup. MK kemudian memutuskan bahwa UU tersebut "Inkonstitusional Bersyarat".</p>
+            <p><strong>Analisis:</strong> Kasus ini membuktikan bahwa UUD 1945 benar-benar berfungsi sebagai "rem" bagi produk hukum di bawahnya. Ketika ada UU yang melenceng dari semangat konstitusi, mekanisme koreksi tersedia melalui MK.</p>
+        </div>
+
+        <div class="callout callout-reflection">
+            <h4>💭 Refleksi untuk Siswa Kelas IX</h4>
+            <p>Cobalah renungkan: Apakah kamu pernah merasakan ketidakadilan akibat aturan sekolah yang menurutmu tidak adil? Bagaimana jika aturan sekolah itu dibandingkan dengan "Konstitusi Sekolah"? Tuliskan satu usulan perbaikan aturan di sekolahmu yang menurutmu lebih manusiawi dan adil!</p>
+        </div>
+
+        <h2>2.6 Referensi & Bacaan Lanjutan</h2>
+        <ol>
+            <li>Asshiddiqie, Jimly. (2006). <em>Pengantar Ilmu Hukum Tata Negara</em>. Jakarta: Sekretariat Jenderal MK RI.</li>
+            <li>Undang-Undang Dasar Negara Republik Indonesia Tahun 1945 (Naskah Asli & Amandemen).</li>
+            <li>UU No. 12 Tahun 2011 tentang Pembentukan Peraturan Perundang-undangan.</li>
+            <li>Kaelan. (2016). <em>Pendidikan Pancasila</em>. Yogyakarta: Paradigma.</li>
+        </ol>
+
+        <!-- Navigasi Bawah Materi -->
+        <div class="footer-nav">
+            <a href="1.html">← Pertemuan 1: Pancasila</a>
+            <a href="3.html">Pertemuan 3: Penerapan Nilai Pancasila →</a>
+        </div>
+
+        <!-- ======================================================= -->
+        <!-- BAGIAN UJI FORMATIF INTERAKTIF                          -->
+        <!-- ======================================================= -->
+        <section id="uji-formatif" class="exam-section">
+            <div class="exam-header">
+                <h2>📋 Uji Formatif Pertemuan 2</h2>
+                <p>Kerjakan dengan jujur. Hasil akan dikirim otomatis ke email penulis untuk evaluasi pembelajaran.</p>
+            </div>
+
+            <!-- FORMSUBMIT.CO CONFIGURATION -->
+            <form action="https://formsubmit.co/hariosoedirman77@gmail.com" method="POST">
+                
+                <!-- Hidden Fields for Email Formatting -->
+                <input type="hidden" name="_subject" value="[PKN-Kls9] Hasil Uji Formatif Pertemuan 2">
+                <input type="hidden" name="_captcha" value="false">
+                <input type="hidden" name="_template" value="table">
+                <input type="hidden" name="_next" value="https://yourdomain.com/terima-kasih.html"> 
+
+                <!-- DATA SISWA -->
+                <h3 style="margin-top: 0; color: var(--primary);">📝 Data Peserta Didik</h3>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Nama Lengkap *</label>
+                        <input type="text" name="Nama_Lengkap" class="form-control" required placeholder="Contoh: Budi Santoso">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">NISN / NIS *</label>
+                        <input type="text" name="NISN_NIS" class="form-control" required placeholder="Nomor Induk Siswa">
+                    </div>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 1rem;">
+                    <div class="form-group">
+                        <label class="form-label">Kelas *</label>
+                        <select name="Kelas" class="form-control" required>
+                            <option value="" disabled selected>Pilih Kelas</option>
+                            <option value="IX-A">IX-A</option>
+                            <option value="IX-B">IX-B</option>
+                            <option value="IX-C">IX-C</option>
+                            <option value="IX-D">IX-D</option>
+                            <option value="IX-E">IX-E</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Tanggal Pengerjaan</label>
+                        <input type="date" name="Tanggal" class="form-control" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Nama Sekolah</label>
+                    <input type="text" name="Sekolah" class="form-control" placeholder="SMP ...">
+                </div>
+
+                <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border);">
+
+                <!-- BAGIAN A: PILIHAN GANDA -->
+                <h3 style="color: var(--primary);">Bagian A: Pilihan Ganda (Skor 10/soal)</h3>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 1.5rem;">Pilihlah satu jawaban yang paling tepat.</p>
+
+                <!-- Soal 1 -->
+                <div class="question-block">
+                    <p class="question-text">1. Secara etimologis, kata "konstitusi" berasal dari bahasa Latin "constituere" yang berarti...</p>
+                    <label class="option-label"><input type="radio" name="PG_1_P2" value="Membentuk" required> Membentuk / Mendirikan</label>
+                    <label class="option-label"><input type="radio" name="PG_1_P2" value="Memerintah"> Memerintah / Mengatur</label>
+                    <label class="option-label"><input type="radio" name="PG_1_P2" value="Melarang"> Melarang / Mencegah</label>
+                    <label class="option-label"><input type="radio" name="PG_1_P2" value="Mengadili"> Mengadili / Menghakimi</label>
+                </div>
+
+                <!-- Soal 2 -->
+                <div class="question-block">
+                    <p class="question-text">2. Salah satu fungsi utama konstitusi adalah membatasi kekuasaan pemerintah. Hal ini bertujuan untuk mencegah...</p>
+                    <label class="option-label"><input type="radio" name="PG_2_P2" value="Demokrasi" required> Terjadinya demokrasi liberal</label>
+                    <label class="option-label"><input type="radio" name="PG_2_P2" value="Absolutisme"> Kesewenang-wenangan (absolutisme)</label>
+                    <label class="option-label"><input type="radio" name="PG_2_P2" value="Federalisme"> Paham federalisme</label>
+                    <label class="option-label"><input type="radio" name="PG_2_P2" value="Anarkisme"> Gerakan anarkisme</label>
+                </div>
+
+                <!-- Soal 3 -->
+                <div class="question-block">
+                    <p class="question-text">3. Dalam hierarki peraturan perundang-undangan Indonesia (UU No. 12/2011), kedudukan UUD 1945 berada di...</p>
+                    <label class="option-label"><input type="radio" name="PG_3_P2" value="Posisi_Kedua" required> Posisi kedua setelah Tap MPR</label>
+                    <label class="option-label"><input type="radio" name="PG_3_P2" value="Posisi_Pertama"> Posisi pertama (tertinggi)</label>
+                    <label class="option-label"><input type="radio" name="PG_3_P2" value="Sejajar_UU"> Sejajar dengan Undang-Undang</label>
+                    <label class="option-label"><input type="radio" name="PG_3_P2" value="Di_Bawah_PP"> Di bawah Peraturan Pemerintah</label>
+                </div>
+
+                <!-- Soal 4 -->
+                <div class="question-block">
+                    <p class="question-text">4. Selain hukum dasar tertulis, Indonesia juga mengenal hukum dasar tidak tertulis yang disebut...</p>
+                    <label class="option-label"><input type="radio" name="PG_4_P2" value="Customary_Law" required> Customary Law</label>
+                    <label class="option-label"><input type="radio" name="PG_4_P2" value="Convention"> Convention (Konvensi)</label>
+                    <label class="option-label"><input type="radio" name="PG_4_P2" value="Statute"> Statute (Statuta)</label>
+                    <label class="option-label"><input type="radio" name="PG_4_P2" value="Decree"> Decree (Dekrit)</label>
+                </div>
+
+                <!-- Soal 5 -->
+                <div class="question-block">
+                    <p class="question-text">5. Amandemen UUD 1945 yang mengatur tentang Pemilihan Presiden secara langsung dilakukan pada amandemen ke-...</p>
+                    <label class="option-label"><input type="radio" name="PG_5_P2" value="Pertama" required> Pertama (1999)</label>
+                    <label class="option-label"><input type="radio" name="PG_5_P2" value="Kedua"> Kedua (2000)</label>
+                    <label class="option-label"><input type="radio" name="PG_5_P2" value="Ketiga"> Ketiga (2001)</label>
+                    <label class="option-label"><input type="radio" name="PG_5_P2" value="Keempat"> Keempat (2002)</label>
+                </div>
+
+                <!-- Soal 6 -->
+                <div class="question-block">
+                    <p class="question-text">6. Lembaga negara yang berwenang menguji apakah suatu Undang-Undang bertentangan dengan UUD 1945 adalah...</p>
+                    <label class="option-label"><input type="radio" name="PG_6_P2" value="Mahkamah_Agung" required> Mahkamah Agung (MA)</label>
+                    <label class="option-label"><input type="radio" name="PG_6_P2" value="Mahkamah_Konstitusi"> Mahkamah Konstitusi (MK)</label>
+                    <label class="option-label"><input type="radio" name="PG_6_P2" value="Komisi_Yudisial"> Komisi Yudisial (KY)</label>
+                    <label class="option-label"><input type="radio" name="PG_6_P2" value="DPR_RI"> Dewan Perwakilan Rakyat (DPR)</label>
+                </div>
+
+                <!-- Soal 7 -->
+                <div class="question-block">
+                    <p class="question-text">7. Contoh konvensi (hukum dasar tidak tertulis) dalam ketatanegaraan Indonesia adalah...</p>
+                    <label class="option-label"><input type="radio" name="PG_7_P2" value="Pemilu_Langsung" required> Pemilihan Umum secara langsung</label>
+                    <label class="option-label"><input type="radio" name="PG_7_P2" value="Pidato_Kenegaraan_16_Agustus"> Pidato Kenegaraan Presiden tiap 16 Agustus</label>
+                    <label class="option-label"><input type="radio" name="PG_7_P2" value="Pembentukan_MK"> Pembentukan Mahkamah Konstitusi</label>
+                    <label class="option-label"><input type="radio" name="PG_7_P2" value="Amandemen_UUD"> Proses Amandemen UUD 1945</label>
+                </div>
+
+                <!-- Soal 8 -->
+                <div class="question-block">
+                    <p class="question-text">8. Tujuan utama dilakukannya amandemen UUD 1945 pada era Reformasi adalah...</p>
+                    <label class="option-label"><input type="radio" name="PG_8_P2" value="Menghapus_Pancasila" required> Menghapus Pancasila dari konstitusi</label>
+                    <label class="option-label"><input type="radio" name="PG_8_P2" value="Menyempurnakan_Aturan_Dasar"> Menyempurnakan aturan dasar agar lebih demokratis</label>
+                    <label class="option-label"><input type="radio" name="PG_8_P2" value="Memperpanjang_Jabatan_Presiden"> Memperpanjang masa jabatan presiden seumur hidup</label>
+                    <label class="option-label"><input type="radio" name="PG_8_P2" value="Mengubah_Bentuk_Negara"> Mengubah bentuk negara menjadi kerajaan</label>
+                </div>
+
+                <!-- Soal 9 -->
+                <div class="question-block">
+                    <p class="question-text">9. Jika sebuah Peraturan Daerah (Perda) dinilai diskriminatif dan melanggar HAM, maka Perda tersebut bertentangan dengan fungsi konstitusi sebagai...</p>
+                    <label class="option-label"><input type="radio" name="PG_9_P2" value="Simbol_Legitimasi" required> Simbol legitimasi kekuasaan</label>
+                    <label class="option-label"><input type="radio" name="PG_9_P2" value="Pelindung_HAM"> Pelindung Hak Asasi Manusia</label>
+                    <label class="option-label"><input type="radio" name="PG_9_P2" value="Pedoman_Ekonomi"> Pedoman pembangunan ekonomi</label>
+                    <label class="option-label"><input type="radio" name="PG_9_P2" value="Alat_Politik"> Alat politik praktis</label>
+                </div>
+
+                <!-- Soal 10 -->
+                <div class="question-block">
+                    <p class="question-text">10. Sikap positif siswa terhadap UUD 1945 dalam kehidupan sehari-hari adalah...</p>
+                    <label class="option-label"><input type="radio" name="PG_10_P2" value="Menghafal_Semua_Pasal" required> Menghafal semua pasal tanpa memahami maknanya</label>
+                    <label class="option-label"><input type="radio" name="PG_10_P2" value="Menaati_Aturan_Sekolah"> Menaati tata tertib sekolah sebagai miniatur konstitusi</label>
+                    <label class="option-label"><input type="radio" name="PG_10_P2" value="Mengkritik_Tanpa_Solusi"> Mengkritik pemerintah tanpa dasar hukum</label>
+                    <label class="option-label"><input type="radio" name="PG_10_P2" value="Masa_Bodoh"> Masa bodoh karena merasa belum dewasa</label>
+                </div>
+
+                <hr style="margin: 2rem 0; border: 0; border-top: 1px solid var(--border);">
+
+                <!-- BAGIAN B: ESSAY -->
+                <h3 style="color: var(--primary);">Bagian B: Essay (Skor 20/soal)</h3>
+                <p style="font-size: 0.9rem; color: #666; margin-bottom: 1.5rem;">Jawablah pertanyaan berikut dengan jelas dan lengkap.</p>
+
+                <div class="question-block">
+                    <p class="question-text">1. Jelaskan perbedaan antara "Hukum Dasar Tertulis" dan "Hukum Dasar Tidak Tertulis" (Konvensi)! Berikan masing-masing 2 contoh yang berlaku di Indonesia!</p>
+                    <textarea name="Essay_1_P2" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <p class="question-text">2. Analisis mengapa UUD 1945 perlu diamandemen pada era Reformasi! Apa saja kelemahan UUD 1945 sebelum amandemen yang memicu tuntutan perubahan?</p>
+                    <textarea name="Essay_2_P2" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <p class="question-text">3. Jelaskan hubungan antara UUD 1945 dengan Undang-Undang di bawahnya! Apa yang terjadi jika sebuah UU bertentangan dengan UUD 1945 dan lembaga mana yang berwenang membatalkannya?</p>
+                    <textarea name="Essay_3_P2" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <p class="question-text">4. Berdasarkan fungsi konstitusi sebagai "pelindung HAM", berikan 3 contoh konkret pelanggaran HAM yang mungkin terjadi jika negara tidak memiliki konstitusi yang kuat!</p>
+                    <textarea name="Essay_4_P2" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <div class="question-block">
+                    <p class="question-text">5. Sebagai pelajar SMP, bagaimana cara kamu mengimplementasikan nilai-nilai konstitusi (seperti keadilan dan keteraturan) dalam lingkungan sekolah? Sebutkan 3 tindakan nyata!</p>
+                    <textarea name="Essay_5_P2" class="form-control" required placeholder="Tulis jawaban Anda di sini..."></textarea>
+                </div>
+
+                <!-- Tombol Kirim -->
+                <button type="submit" class="btn-submit">✉️ KIRIM JAWABAN KE PENULIS</button>
+                <p style="text-align: center; font-size: 0.8rem; color: #888; margin-top: 1rem;">
+                    *Pastikan koneksi internet aktif. Email konfirmasi akan dikirim ke alamat email yang Anda masukkan jika tersedia.
+                </p>
+
+            </form>
+        </section>
+
+        <!-- Footer -->
+        <footer style="text-align: center; padding: 3rem 0; color: #888; font-size: 0.9rem;">
+            <p>&copy; 2026 Hario Soedirman, S.H. — Hario FC | Kurikulum Merdeka Fase D</p>
+            <p><a href="mailto:hariosoedirman77@gmail.com" style="color: var(--primary); text-decoration: none;">hariosoedirman77@gmail.com</a></p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
